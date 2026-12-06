@@ -1,0 +1,108 @@
+/* =========================================================
+   Sports Facility Booking System — custom styles
+   IS 311 Web Development · Phase 2
+   ========================================================= */
+
+:root{
+  --brand:#12796a;        /* teal-green */
+  --brand-dark:#0d5a4e;
+  --ink:#1b2a41;          /* dark navy */
+  --accent:#ff7a1a;       /* energetic orange */
+  --muted:#6c757d;
+  --soft:#f4f7f6;
+}
+
+body{
+  font-family:'Segoe UI', Roboto, Arial, sans-serif;
+  color:#2b3440;
+  background:#ffffff;
+}
+
+/* ---------- generic helpers ---------- */
+.text-brand{ color:var(--brand)!important; }
+.bg-brand{ background:var(--brand)!important; }
+.bg-ink{ background:var(--ink)!important; }
+a{ color:var(--brand); }
+a:hover{ color:var(--brand-dark); }
+
+.btn-brand{
+  background:var(--brand); border-color:var(--brand); color:#fff;
+  transition:transform .15s ease, box-shadow .15s ease, background .2s ease;
+}
+.btn-brand:hover{ background:var(--brand-dark); border-color:var(--brand-dark); color:#fff;
+  transform:translateY(-2px); box-shadow:0 6px 16px rgba(18,121,106,.35); }
+.btn-accent{ background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn-accent:hover{ background:#e96a0d; border-color:#e96a0d; color:#fff; }
+.btn-outline-brand{ color:var(--brand); border-color:var(--brand); }
+.btn-outline-brand:hover{ background:var(--brand); color:#fff; }
+
+.section-title{ font-weight:700; color:var(--ink); position:relative; padding-bottom:.5rem; margin-bottom:1.5rem; }
+.section-title::after{ content:""; position:absolute; left:0; bottom:0; width:56px; height:4px; background:var(--accent); border-radius:2px; }
+.text-center .section-title::after{ left:50%; transform:translateX(-50%); }
+
+/* ---------- navbar ---------- */
+.navbar-brand{ font-weight:800; letter-spacing:.3px; }
+.navbar-brand .logo-badge{
+  display:inline-grid; place-items:center; width:34px; height:34px; border-radius:8px;
+  background:var(--accent); color:#fff; margin-right:8px; font-size:18px;
+}
+.navbar .nav-link{ font-weight:500; }
+.navbar-dark .navbar-nav .nav-link.active{ color:#fff; border-bottom:2px solid var(--accent); }
+
+/* ---------- jumbotron / hero ---------- */
+.hero{
+  background:linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 55%, var(--ink) 100%);
+  color:#fff; border-radius:0; margin-bottom:0;
+  position:relative; overflow:hidden;
+}
+.hero::after{ /* subtle animated glow */
+  content:""; position:absolute; top:-60%; right:-10%; width:520px; height:520px;
+  background:radial-gradient(circle, rgba(255,122,26,.35), transparent 70%);
+  animation:float 7s ease-in-out infinite;
+}
+.hero .display-4{ font-weight:800; }
+
+/* ---------- cards ---------- */
+.facility-card{ border:none; border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(27,42,65,.08);
+  transition:transform .2s ease, box-shadow .2s ease; height:100%; }
+.facility-card:hover{ transform:translateY(-6px); box-shadow:0 14px 30px rgba(27,42,65,.16); }
+.facility-thumb{ height:170px; display:grid; place-items:center; color:#fff; font-size:2.6rem;
+  background:linear-gradient(135deg,#12796a,#0d5a4e); }
+.facility-thumb.b{ background:linear-gradient(135deg,#1f6feb,#0b3d91); }
+.facility-thumb.o{ background:linear-gradient(135deg,#ff7a1a,#e35d00); }
+.facility-thumb.p{ background:linear-gradient(135deg,#7048e8,#4c33a3); }
+.badge-sport{ background:var(--soft); color:var(--brand); font-weight:600; }
+
+/* ---------- time slots (availability) ---------- */
+.slot{ border:1.5px solid #cfd8d5; border-radius:8px; padding:.55rem 0; text-align:center;
+  font-size:.9rem; font-weight:600; cursor:pointer; transition:.15s; background:#eef6f4; color:var(--brand-dark); }
+.slot:hover{ transform:translateY(-2px); }
+.slot.booked{ background:#f1f3f5; color:#adb5bd; border-color:#e0e3e6; cursor:not-allowed; text-decoration:line-through; }
+.slot.selected{ background:var(--brand); border-color:var(--brand); color:#fff; }
+
+/* ---------- footer ---------- */
+footer.site-footer{ background:var(--ink); color:#c9d3e0; padding:3rem 0 1.5rem; }
+footer.site-footer a{ color:#c9d3e0; text-decoration:none; }
+footer.site-footer a:hover{ color:#fff; }
+footer .foot-title{ color:#fff; font-weight:700; margin-bottom:1rem; }
+
+/* =========================================================
+   CSS ANIMATIONS (rubric requirement)
+   ========================================================= */
+@keyframes fadeInUp{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+@keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(24px);} }
+@keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(255,122,26,.55);} 70%{ box-shadow:0 0 0 16px rgba(255,122,26,0);} 100%{ box-shadow:0 0 0 0 rgba(255,122,26,0);} }
+@keyframes slideDown{ from{opacity:0; transform:translateY(-14px);} to{opacity:1; transform:translateY(0);} }
+
+.animate-up{ animation:fadeInUp .7s ease both; }
+.animate-up.d1{ animation-delay:.15s; }
+.animate-up.d2{ animation-delay:.3s; }
+.animate-up.d3{ animation-delay:.45s; }
+.page-head{ animation:slideDown .5s ease both; }
+.pulse-cta{ animation:pulse 2s infinite; }
+
+/* small utilities */
+.avatar-sm{ width:40px; height:40px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; }
+.step-badge{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#e9ecef; color:#6c757d; font-weight:700; }
+.step-badge.on{ background:var(--brand); color:#fff; }
+.icon-circle{ width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-size:1.6rem; color:#fff; background:var(--brand); }
