@@ -7,6 +7,18 @@ A full-stack web application that lets members of a sports complex check real-ti
 
 ---
 
+## Screenshots
+
+| Home | Facilities |
+|---|---|
+| ![Home page](screenshots/home.png) | ![Facilities with filters](screenshots/facilities.png) |
+
+| Facility details and live time slots | Admin dashboard |
+|---|---|
+| ![Facility details](screenshots/facility-details.png) | ![Admin dashboard](screenshots/admin-dashboard.png) |
+
+*Shown with the sample data from `sports_booking.sql`.*
+
 ## Features
 
 **Members**
