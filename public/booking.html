@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportsBook — Book Facility</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="logo-badge">&#9917;</span>SportsBook</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="facilities.html">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="my-reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="acct" role="button" data-toggle="dropdown">&#128100; Sara A.</a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="acct">
+            <a class="dropdown-item" href="my-reservations.html">My Reservations</a>
+            <a class="dropdown-item" href="#">Profile</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="login.html">Log Out</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <!-- steps -->
+  <div class="d-flex justify-content-center align-items-center mb-4 page-head" style="gap:10px">
+    <div class="d-flex align-items-center"><span class="step-badge on mr-2">1</span> Select Slot</div>
+    <span style="width:40px;height:2px;background:#ced4da"></span>
+    <div class="d-flex align-items-center"><span class="step-badge on mr-2">2</span> Your Details</div>
+    <span style="width:40px;height:2px;background:#ced4da"></span>
+    <div class="d-flex align-items-center text-muted" id="step3"><span class="step-badge mr-2">3</span> Confirmation</div>
+  </div>
+
+  <div class="row">
+    <!-- BOOKING FORM (rubric: form) -->
+    <div class="col-lg-8 mb-4">
+      <div class="card border-0 shadow-sm" style="border-radius:14px">
+        <div class="card-body p-4">
+          <h4 class="section-title">Booking Details</h4>
+          <form id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label>Full Name</label>
+                <input type="text" class="form-control" id="fullName" readonly>
+              </div>
+              <div class="form-group col-md-6">
+                <label>Email</label>
+                <input type="email" class="form-control" id="email" readonly>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label>Phone</label>
+                <input type="tel" class="form-control" id="phone" placeholder="05x xxx xxxx" pattern="[0-9+ ]{9,15}" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label>No. of People</label>
+                <select class="form-control" id="numPeople"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>10</option></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Special Requests (optional)</label>
+              <textarea class="form-control" id="notes" rows="2" maxlength="255" placeholder="Type any notes…"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select class="form-control" id="method"><option value="Pay at Venue" selected>Pay at Venue</option><option value="Card">Credit / Debit Card</option></select>
+            </div>
+            <div class="form-group form-check">
+              <input type="checkbox" class="form-check-input" id="agree" required>
+              <label class="form-check-label" for="agree">I agree to the cancellation policy</label>
+            </div>
+            <div class="d-flex" style="gap:12px">
+              <a href="facility-details.html" class="btn btn-outline-secondary" id="backBtn">&laquo; Back</a>
+              <button type="submit" class="btn btn-brand" id="confirmBtn">Confirm Booking</button>
+            </div>
+            <div class="d-none" id="okMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY (table) -->
+    <div class="col-lg-4 mb-4">
+      <div class="card border-0 shadow-sm" style="border-radius:14px">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted mb-3" style="letter-spacing:.5px">Order Summary</h6>
+          <div class="facility-thumb rounded mb-3" id="sumThumb" style="height:110px;font-size:3rem">&#127941;</div>
+          <h6 class="mb-3" id="sumName">Loading…</h6>
+          <table class="table table-sm mb-0">
+            <tr><td class="text-muted">Date</td><td class="text-right" id="sumDate"></td></tr>
+            <tr><td class="text-muted">Time</td><td class="text-right" id="sumTime"></td></tr>
+            <tr><td class="text-muted">Duration</td><td class="text-right">1 hour</td></tr>
+            <tr class="font-weight-bold"><td>Total</td><td class="text-right text-brand" id="sumTotal"></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-3"><h5 class="foot-title"><span class="logo-badge">&#9917;</span> SportsBook</h5>
+        <p class="small">Online booking for campus and community sports facilities.</p></div>
+      <div class="col-md-6 mb-3 text-md-right"><p class="small mb-0">&copy; 2026 SportsBook · IS 311 Web Development Project</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/jquery.slim.min.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/api.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportsBook — Login / Register</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="logo-badge">&#9917;</span>SportsBook</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="my-reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="acct" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">&#128100; Account</a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="acct">
+            <a class="dropdown-item" href="login.html">Log In</a>
+            <a class="dropdown-item" href="login.html#register">Sign Up</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-5 col-md-8">
+      <div class="card border-0 shadow animate-up" style="border-radius:16px">
+        <div class="card-body p-4">
+          <div class="text-center mb-4">
+            <div class="logo-badge d-inline-grid" style="width:52px;height:52px;font-size:26px">&#9917;</div>
+            <h4 class="mt-2 mb-0">Welcome to SportsBook</h4>
+            <p class="text-muted small">Log in or create an account to book facilities.</p>
+          </div>
+
+          <!-- TABS (bootstrap navigation) -->
+          <ul class="nav nav-pills nav-justified mb-4" role="tablist">
+            <li class="nav-item"><a class="nav-link active" data-toggle="pill" href="#login" role="tab">Log In</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="pill" href="#register" role="tab">Register</a></li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- LOGIN FORM -->
+            <div class="tab-pane fade show active" id="login" role="tabpanel">
+              <form id="loginForm">
+                <div class="form-group"><label for="loginEmail">Email</label>
+                  <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required></div>
+                <div class="form-group"><label for="loginPassword">Password</label>
+                  <input type="password" class="form-control" id="loginPassword" autocomplete="current-password" required></div>
+                <button type="submit" class="btn btn-brand btn-block">Log In</button>
+              </form>
+            </div>
+            <!-- REGISTER FORM -->
+            <div class="tab-pane fade" id="register" role="tabpanel">
+              <form id="registerForm">
+                <div class="form-group"><label for="regName">Full Name</label>
+                  <input type="text" class="form-control" id="regName" maxlength="100" required></div>
+                <div class="form-group"><label for="regEmail">Email</label>
+                  <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required></div>
+                <div class="form-group"><label for="regPhone">Phone</label>
+                  <input type="tel" class="form-control" id="regPhone" placeholder="05x xxx xxxx" pattern="[0-9+ ]{9,15}"></div>
+                <div class="form-group"><label for="regPassword">Password</label>
+                  <input type="password" class="form-control" id="regPassword" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></div>
+                <button type="submit" class="btn btn-accent btn-block">Create Account</button>
+              </form>
+            </div>
+          </div>
+          <div class="d-none" id="loginMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-3"><h5 class="foot-title"><span class="logo-badge">&#9917;</span> SportsBook</h5>
+        <p class="small">Online booking for campus and community sports facilities.</p></div>
+      <div class="col-md-6 mb-3 text-md-right"><p class="small mb-0">&copy; 2026 SportsBook · IS 311 Web Development Project</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/jquery.slim.min.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

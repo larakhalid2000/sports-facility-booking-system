@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportsBook — Indoor Basketball Court</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="logo-badge">&#9917;</span>SportsBook</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="facilities.html">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="my-reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="acct" role="button" data-toggle="dropdown">&#128100; Sara A.</a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="acct">
+            <a class="dropdown-item" href="my-reservations.html">My Reservations</a>
+            <a class="dropdown-item" href="#">Profile</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="login.html">Log Out</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-3">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-transparent px-0">
+      <li class="breadcrumb-item"><a href="facilities.html">Facilities</a></li>
+      <li class="breadcrumb-item"><a href="facilities.html" id="crumbSport">…</a></li>
+      <li class="breadcrumb-item active" id="crumbName">Loading…</li>
+    </ol>
+  </nav>
+</div>
+
+<div class="container mb-5">
+  <div class="alert alert-danger d-none" id="pageMsg"></div>
+  <div class="row">
+    <!-- LEFT: media + TABS -->
+    <div class="col-lg-7 mb-4">
+      <div class="facility-thumb rounded" id="thumb" style="height:260px;font-size:5rem">&#127941;</div>
+
+      <!-- BOOTSTRAP NAV-TABS (rubric: bootstrap navigation) -->
+      <ul class="nav nav-tabs mt-4" id="detailTabs" role="tablist">
+        <li class="nav-item"><a class="nav-link active" id="about-tab" data-toggle="tab" href="#about" role="tab">Overview</a></li>
+        <li class="nav-item"><a class="nav-link" id="amen-tab" data-toggle="tab" href="#amen" role="tab">Amenities</a></li>
+        <li class="nav-item"><a class="nav-link" id="rev-tab" data-toggle="tab" href="#rev" role="tab">Reviews <span class="badge badge-light" id="revCount">0</span></a></li>
+      </ul>
+      <div class="tab-content border border-top-0 p-3 rounded-bottom">
+        <div class="tab-pane fade show active" id="about" role="tabpanel">
+          <h5 class="mt-2">About this facility</h5>
+          <p class="text-muted" id="aboutText"></p>
+        </div>
+        <div class="tab-pane fade" id="amen" role="tabpanel">
+          <ul class="list-unstyled mt-2 mb-0">
+            <li class="mb-2">&#10004; Changing rooms &amp; lockers</li>
+            <li class="mb-2">&#10004; Free parking</li>
+            <li class="mb-2">&#10004; Equipment rental at the front desk</li>
+            <li class="mb-2">&#10004; Bookable in one-hour slots, 08:00 – 20:00</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="rev" role="tabpanel">
+          <!-- reviews are SELECTed from the database -->
+          <div id="reviewList" class="mt-2"></div>
+          <hr>
+          <!-- new review is INSERTed into the reviews table -->
+          <h6>Write a review</h6>
+          <p class="small text-muted d-none" id="revLogin"><a href="login.html">Log in</a> to write a review.</p>
+          <form id="reviewForm" class="mb-0">
+            <div class="form-row">
+              <div class="form-group col-sm-5">
+                <select class="form-control form-control-sm" id="revRating">
+                  <option value="5">5 – Excellent</option><option value="4">4 – Good</option>
+                  <option value="3">3 – Average</option><option value="2">2 – Poor</option><option value="1">1 – Bad</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea class="form-control form-control-sm" id="revComment" rows="2" maxlength="255" placeholder="What did you think?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-sm btn-brand">Post Review</button>
+            <div class="d-none" id="revMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: availability + booking -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm" style="border-radius:14px">
+        <div class="card-body">
+          <h4 class="mb-1" id="facName">…</h4>
+          <p class="text-muted" id="facInfo"></p>
+          <div class="form-group">
+            <label class="small">Select Date</label>
+            <input type="date" class="form-control" id="slotDate">
+          </div>
+          <label class="small d-block mb-2">Available Time Slots</label>
+          <!-- AVAILABILITY TABLE (rubric: table) — slots are SELECTed from the time_slots table -->
+          <table class="table table-bordered table-sm text-center mb-2">
+            <thead class="thead-light"><tr><th>Morning</th><th>Afternoon</th><th>Evening</th></tr></thead>
+            <tbody id="slotTable"></tbody>
+          </table>
+          <div class="d-flex small text-muted mb-3" style="gap:14px">
+            <span><span class="slot d-inline-block px-2 py-0">&nbsp;</span> Available</span>
+            <span><span class="slot selected d-inline-block px-2 py-0">&nbsp;</span> Selected</span>
+            <span><span class="slot booked d-inline-block px-2 py-0">&nbsp;</span> Booked</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">Selected: <strong id="selLabel">none</strong></span>
+            <span class="h5 mb-0 text-brand" id="totalLabel"></span>
+          </div>
+          <a href="#" class="btn btn-brand btn-block btn-lg disabled" id="proceedBtn">Proceed to Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-3"><h5 class="foot-title"><span class="logo-badge">&#9917;</span> SportsBook</h5>
+        <p class="small">Online booking for campus and community sports facilities.</p></div>
+      <div class="col-md-6 mb-3 text-md-right"><p class="small mb-0">&copy; 2026 SportsBook · IS 311 Web Development Project</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/jquery.slim.min.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/api.js"></script>
+<script src="js/details.js"></script>
+</body>
+</html>

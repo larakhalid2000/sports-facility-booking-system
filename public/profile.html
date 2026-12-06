@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportsBook — My Profile</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="logo-badge">&#9917;</span>SportsBook</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="my-reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="acct" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">&#128100; Account</a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="acct">
+            <a class="dropdown-item" href="login.html">Log In</a>
+            <a class="dropdown-item" href="login.html#register">Sign Up</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5" style="max-width:640px">
+  <h3 class="section-title">My Profile</h3>
+  <div class="card border-0 shadow-sm" style="border-radius:14px"><div class="card-body p-4">
+    <form id="profileForm">
+      <div class="form-group"><label for="pName">Full Name</label><input type="text" class="form-control" id="pName" maxlength="100" required></div>
+      <div class="form-group"><label for="pEmail">Email</label><input type="email" class="form-control" id="pEmail" readonly></div>
+      <div class="form-group"><label for="pPhone">Phone</label><input type="tel" class="form-control" id="pPhone" pattern="[0-9+ ]{9,15}"></div>
+      <hr><h6>Change password (optional)</h6>
+      <div class="form-row">
+        <div class="form-group col-md-6"><label for="pCurrent">Current password</label><input type="password" class="form-control" id="pCurrent" autocomplete="current-password"></div>
+        <div class="form-group col-md-6"><label for="pNew">New password</label><input type="password" class="form-control" id="pNew" minlength="8" autocomplete="new-password"></div>
+      </div>
+      <button type="submit" class="btn btn-brand">Save Changes</button>
+      <div class="d-none" id="profileMsg"></div>
+    </form>
+  </div></div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-3"><h5 class="foot-title"><span class="logo-badge">&#9917;</span> SportsBook</h5>
+        <p class="small">Online booking for campus and community sports facilities.</p></div>
+      <div class="col-md-6 mb-3 text-md-right"><p class="small mb-0">&copy; 2026 SportsBook · IS 311 Web Development Project</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/jquery.slim.min.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

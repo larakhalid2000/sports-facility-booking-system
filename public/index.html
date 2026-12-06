@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportsBook — Home</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR (with dropdown) ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="logo-badge">&#9917;</span>SportsBook</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"
+      aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="my-reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <!-- DROPDOWN (rubric requirement) -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="acct" role="button" data-toggle="dropdown"
+             aria-haspopup="true" aria-expanded="false">&#128100; Account</a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="acct">
+            <a class="dropdown-item" href="login.html">Log In</a>
+            <a class="dropdown-item" href="login.html#register">Sign Up</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="my-reservations.html">My Reservations</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== JUMBOTRON (rubric requirement) ===================== -->
+<div class="jumbotron jumbotron-fluid hero text-center py-5 mb-0">
+  <div class="container position-relative animate-up" style="z-index:2">
+    <h1 class="display-4">Book Sports Facilities in Seconds</h1>
+    <p class="lead mb-4">Check live availability, reserve courts and grounds, and manage your bookings — all in one place.</p>
+    <a href="facilities.html" class="btn btn-accent btn-lg px-4 pulse-cta">Find a Facility</a>
+    <a href="#how" class="btn btn-outline-light btn-lg px-4 ml-2">How It Works</a>
+  </div>
+</div>
+
+<!-- ===================== QUICK SEARCH (FORM requirement) ===================== -->
+<div class="container">
+  <div class="card shadow-sm border-0 mt-n4 mb-5 animate-up d1" style="border-radius:14px">
+    <div class="card-body p-4">
+      <h5 class="section-title">Quick Availability Search</h5>
+      <form class="form-row align-items-end" action="facilities.html" method="get">
+        <div class="form-group col-md-3">
+          <label for="sport">Facility Type</label>
+          <select id="sport" name="sport" class="form-control"><option value="">All sports</option></select>
+        </div>
+        <div class="form-group col-md-3">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" class="form-control">
+        </div>
+        <div class="form-group col-md-3">
+          <label for="q">Name</label>
+          <input type="text" id="q" name="q" class="form-control" placeholder="Search name…">
+        </div>
+        <div class="form-group col-md-3">
+          <button type="submit" class="btn btn-brand btn-block">Check Availability</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CAROUSEL (rubric requirement) ===================== -->
+<div class="container mb-5">
+  <h3 class="section-title">Featured Facilities</h3>
+  <div id="featured" class="carousel slide shadow-sm rounded" data-ride="carousel" style="border-radius:14px;overflow:hidden">
+    <ol class="carousel-indicators">
+      <li data-target="#featured" data-slide-to="0" class="active"></li>
+      <li data-target="#featured" data-slide-to="1"></li>
+      <li data-target="#featured" data-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="facility-thumb" style="height:320px;font-size:1rem">
+          <div class="text-center">
+            <div style="font-size:4rem">&#127936;</div>
+            <h2 class="font-weight-bold">Indoor Basketball Court</h2>
+            <p class="mb-0">Professional wooden floor · $20 / hr</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="facility-thumb b" style="height:320px;font-size:1rem">
+          <div class="text-center">
+            <div style="font-size:4rem">&#9917;</div>
+            <h2 class="font-weight-bold">Football Ground A</h2>
+            <p class="mb-0">Full-size turf pitch · $45 / hr</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="facility-thumb o" style="height:320px;font-size:1rem">
+          <div class="text-center">
+            <div style="font-size:4rem">&#127934;</div>
+            <h2 class="font-weight-bold">Tennis Court 3</h2>
+            <p class="mb-0">Outdoor hard court · $15 / hr</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#featured" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon"></span><span class="sr-only">Previous</span></a>
+    <a class="carousel-control-next" href="#featured" role="button" data-slide="next">
+      <span class="carousel-control-next-icon"></span><span class="sr-only">Next</span></a>
+  </div>
+</div>
+
+<!-- ===================== POPULAR FACILITIES (animated cards) ===================== -->
+<div class="container mb-5" id="how">
+  <h3 class="section-title">Popular Facilities</h3>
+  <div class="row" id="popular"></div>
+</div>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<div class="bg-light py-5">
+  <div class="container text-center">
+    <h3 class="section-title d-inline-block">How It Works</h3>
+    <div class="row mt-4">
+      <div class="col-md-4 mb-3">
+        <div class="icon-circle mx-auto mb-3">1</div>
+        <h6 class="font-weight-bold">Search</h6>
+        <p class="text-muted small">Pick a sport, date and time to see what's free.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="icon-circle mx-auto mb-3" style="background:var(--accent)">2</div>
+        <h6 class="font-weight-bold">Book</h6>
+        <p class="text-muted small">Choose an open slot and confirm your reservation.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="icon-circle mx-auto mb-3" style="background:var(--ink)">3</div>
+        <h6 class="font-weight-bold">Play</h6>
+        <p class="text-muted small">Manage or cancel bookings any time from your account.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5 class="foot-title"><span class="logo-badge">&#9917;</span> SportsBook</h5>
+        <p class="small">Online booking for campus and community sports facilities. Check availability, reserve, and manage — anytime.</p>
+      </div>
+      <div class="col-md-2 col-6 mb-4">
+        <h6 class="foot-title">Links</h6>
+        <ul class="list-unstyled small">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="my-reservations.html">My Reservations</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 col-6 mb-4">
+        <h6 class="foot-title">Support</h6>
+        <ul class="list-unstyled small">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6 class="foot-title">Stay Updated</h6>
+        <form class="form-inline">
+          <input type="email" class="form-control mr-2 mb-2" placeholder="Your email">
+          <button class="btn btn-accent mb-2" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <hr style="border-color:#33445f">
+    <p class="text-center small mb-0">&copy; 2026 SportsBook · IS 311 Web Development Project</p>
+  </div>
+</footer>
+
+<script src="vendor/jquery.slim.min.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

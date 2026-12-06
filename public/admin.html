@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportsBook — Admin</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="logo-badge">&#9917;</span>SportsBook</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="my-reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="admin.html">Admin</a></li>
+      <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="acct" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">&#128100; Account</a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="acct">
+            <a class="dropdown-item" href="login.html">Log In</a>
+            <a class="dropdown-item" href="login.html#register">Sign Up</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="bg-light py-4 page-head">
+  <div class="container">
+    <h2 class="font-weight-bold mb-1" style="color:var(--ink)">Admin Dashboard</h2>
+    <p class="text-muted mb-0">Numbers, facilities, all bookings and contact messages</p>
+  </div>
+</div>
+
+<div class="container my-4">
+  <div class="d-none" id="adminMsg"></div>
+  <!-- KPI CARDS -->
+  <div class="row text-center mb-2">
+    <div class="col-md col-6 mb-3"><div class="card border-0 shadow-sm p-3"><div class="h3 mb-0 text-brand" id="kMembers">–</div><small class="text-muted">Members</small></div></div>
+    <div class="col-md col-6 mb-3"><div class="card border-0 shadow-sm p-3"><div class="h3 mb-0 text-brand" id="kFacilities">–</div><small class="text-muted">Active facilities</small></div></div>
+    <div class="col-md col-6 mb-3"><div class="card border-0 shadow-sm p-3"><div class="h3 mb-0 text-brand" id="kBookings">–</div><small class="text-muted">Active bookings</small></div></div>
+    <div class="col-md col-6 mb-3"><div class="card border-0 shadow-sm p-3"><div class="h3 mb-0 text-brand" id="kRevenue">–</div><small class="text-muted">Payments received</small></div></div>
+    <div class="col-md col-6 mb-3"><div class="card border-0 shadow-sm p-3"><div class="h3 mb-0 text-brand" id="kMessages">–</div><small class="text-muted">New messages</small></div></div>
+  </div>
+  <div class="row">
+    <!-- ADD FACILITY FORM (INSERT) -->
+    <div class="col-lg-4 mb-4">
+      <div class="card border-0 shadow-sm" style="border-radius:12px">
+        <div class="card-body">
+          <h5 class="section-title">Add Facility</h5>
+          <form id="addForm">
+            <div class="form-group">
+              <label class="small">Facility Name</label>
+              <input type="text" class="form-control" id="newName" maxlength="100" required>
+            </div>
+            <div class="form-group">
+              <label class="small">Sport</label>
+              <select class="form-control" id="newSport" required></select>
+            </div>
+            <div class="form-group">
+              <label class="small">Location</label>
+              <input type="text" class="form-control" id="newLocation" value="Main Sports Complex" maxlength="100" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label class="small">Capacity</label>
+                <input type="number" class="form-control" id="newCapacity" min="1" value="10" required>
+              </div>
+              <div class="form-group col-6">
+                <label class="small">Price / hour ($)</label>
+                <input type="number" class="form-control" id="newPrice" min="1" step="0.5" value="20" required>
+              </div>
+            </div>
+            <div class="form-group form-check">
+              <input type="checkbox" class="form-check-input" id="newIndoor" checked>
+              <label class="form-check-label" for="newIndoor">Indoor facility</label>
+            </div>
+            <button type="submit" class="btn btn-brand btn-block">Add Facility</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACILITIES TABLE (SELECT, UPDATE, DELETE) -->
+    <div class="col-lg-8">
+      <div class="table-responsive">
+        <table class="table table-hover bg-white shadow-sm rounded align-middle">
+          <thead class="thead-light">
+            <tr><th>ID</th><th>Facility</th><th>Sport</th><th style="width:110px">Price / hr</th><th style="width:150px">Status</th><th class="text-right">Action</th></tr>
+          </thead>
+          <tbody id="facilityRows"></tbody>
+        </table>
+      </div>
+      <p class="small text-muted">A facility that already has time slots or reviews cannot be deleted (foreign keys) — set it to Maintenance instead.</p>
+    </div>
+  </div>
+  <!-- ALL BOOKINGS -->
+  <div class="card border-0 shadow-sm mb-4" style="border-radius:12px"><div class="card-body">
+    <h5 class="section-title">All Bookings</h5>
+    <div class="table-responsive"><table class="table table-sm table-hover mb-0">
+      <thead class="thead-light"><tr><th>Ref</th><th>Member</th><th>Facility</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+      <tbody id="bookingRows"></tbody></table></div>
+  </div></div>
+  <div class="row">
+    <div class="col-lg-4 mb-4"><div class="card border-0 shadow-sm h-100" style="border-radius:12px"><div class="card-body">
+      <h5 class="section-title">Most Booked</h5>
+      <table class="table table-sm mb-0"><tbody id="popularRows"></tbody></table>
+    </div></div></div>
+    <div class="col-lg-8 mb-4"><div class="card border-0 shadow-sm h-100" style="border-radius:12px"><div class="card-body">
+      <h5 class="section-title">Contact Messages</h5>
+      <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead class="thead-light"><tr><th>From</th><th>Message</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+        <tbody id="messageRows"></tbody></table></div>
+    </div></div></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-3"><h5 class="foot-title"><span class="logo-badge">&#9917;</span> SportsBook</h5>
+        <p class="small">Online booking for campus and community sports facilities.</p></div>
+      <div class="col-md-6 mb-3 text-md-right"><p class="small mb-0">&copy; 2026 SportsBook · IS 311 Web Development Project</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/jquery.slim.min.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
